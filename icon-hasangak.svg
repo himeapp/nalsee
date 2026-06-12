@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" fill="#ffffff"/>
+  <text x="512" y="430"
+        font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif"
+        font-weight="900"
+        font-size="460"
+        letter-spacing="-28"
+        text-anchor="middle"
+        fill="#000000">하</text>
+  <text x="512" y="820"
+        font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif"
+        font-weight="900"
+        font-size="460"
+        letter-spacing="-28"
+        text-anchor="middle"
+        fill="#000000">산</text>
+  <rect x="225" y="870" width="574" height="60" fill="#FF6600"/>
+</svg>

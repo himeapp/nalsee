@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrailKeeper — UI 목업</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1a1a1a;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+    padding: 48px 32px;
+    color: #fff;
+    line-height: 1.4;
+  }
+  header { max-width: 1200px; margin: 0 auto 48px; }
+  h1 { font-size: 32px; margin-bottom: 8px; font-weight: 900; }
+  .subtitle { color: #aaa; font-size: 16px; }
+
+  .principles {
+    max-width: 1200px;
+    margin: 0 auto 48px;
+    background: #2a2a2a;
+    padding: 24px 32px;
+    border-left: 4px solid #FF6600;
+  }
+  .principles h2 { font-size: 18px; margin-bottom: 12px; font-weight: 800; }
+  .principles ul { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 24px; }
+  .principles li { font-size: 14px; color: #ddd; padding-left: 16px; position: relative; }
+  .principles li:before { content: "→"; position: absolute; left: 0; color: #FF6600; }
+
+  .section-title {
+    max-width: 1200px;
+    margin: 48px auto 24px;
+    font-size: 22px;
+    font-weight: 900;
+    color: #FF6600;
+    border-bottom: 2px solid #444;
+    padding-bottom: 12px;
+  }
+
+  .grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 40px;
+  }
+  .screen-wrap { display: flex; flex-direction: column; align-items: center; }
+
+  /* Phone frame */
+  .phone {
+    width: 320px;
+    height: 680px;
+    background: #fff;
+    border: 8px solid #0a0a0a;
+    border-radius: 36px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+  }
+  .phone .notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 22px;
+    background: #0a0a0a;
+    border-radius: 0 0 14px 14px;
+    z-index: 100;
+  }
+
+  .label {
+    margin-top: 20px;
+    font-weight: 800;
+    font-size: 15px;
+    text-align: center;
+  }
+  .caption {
+    color: #888;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 4px;
+    max-width: 320px;
+    line-height: 1.5;
+  }
+
+  /* Screen base */
+  .screen {
+    width: 100%;
+    height: 100%;
+    padding: 56px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    color: #000;
+    background: #fff;
+    font-weight: 800;
+    position: relative;
+  }
+  .screen.dark { background: #000; color: #fff; }
+  .screen.night { background: #000; color: #D32F2F; }
+  .screen.alert { background: #D32F2F; color: #fff; }
+  .screen.camera { background: #0a0a0a; color: #fff; padding: 56px 0 24px; }
+
+  /* Typography scales */
+  .mega { font-size: 88px; font-weight: 900; line-height: 0.95; letter-spacing: -0.04em; }
+  .huge { font-size: 64px; font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
+  .big { font-size: 40px; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; }
+  .med { font-size: 24px; font-weight: 800; line-height: 1.2; }
+  .small { font-size: 14px; font-weight: 700; }
+  .micro { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #666; }
+  .micro.light { color: #aaa; }
+  .micro.alert { color: rgba(255,255,255,0.8); }
+
+  .unit { font-size: 0.4em; font-weight: 700; }
+
+  /* Status block */
+  .status-shape { display: inline-block; }
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* Divider */
+  .divider {
+    height: 3px;
+    background: #000;
+    width: 40px;
+    margin: 16px 0;
+  }
+  .divider.dark { background: #fff; }
+  .divider.night { background: #D32F2F; }
+  .divider.full { width: 100%; }
+
+  /* Sections */
+  .block { padding: 16px 0; }
+  .block + .block { border-top: 2px solid #000; }
+  .dark .block + .block { border-top-color: #fff; }
+  .night .block + .block { border-top-color: #D32F2F; }
+
+  .spacer { flex: 1; }
+
+  /* Bottom button */
+  .btn {
+    background: #000;
+    color: #fff;
+    padding: 18px;
+    text-align: center;
+    font-weight: 900;
+    font-size: 17px;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn.orange { background: #FF6600; }
+  .btn.outline {
+    background: transparent;
+    color: #000;
+    border: 3px solid #000;
+  }
+  .dark .btn { background: #fff; color: #000; }
+  .dark .btn.outline { background: transparent; color: #fff; border-color: #fff; }
+  .alert .btn { background: #fff; color: #D32F2F; }
+
+  .btn-group { display: flex; gap: 8px; margin-top: 16px; }
+  .btn-group .btn { flex: 1; margin-top: 0; }
+
+  /* Mode select */
+  .mode-card {
+    padding: 28px 0;
+    border-bottom: 3px solid #000;
+    cursor: pointer;
+  }
+  .mode-card:last-child { border-bottom: none; }
+
+  /* Camera viewfinder */
+  .viewfinder {
+    flex: 1;
+    margin: 0 24px;
+    border: 3px solid #FF6600;
+    position: relative;
+    background: #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+  }
+  .viewfinder .corners {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .viewfinder .corners::before,
+  .viewfinder .corners::after,
+  .viewfinder .corners > span::before,
+  .viewfinder .corners > span::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border: 4px solid #FF6600;
+  }
+  .viewfinder .corners::before { top: -3px; left: -3px; border-right: none; border-bottom: none; }
+  .viewfinder .corners::after { top: -3px; right: -3px; border-left: none; border-bottom: none; }
+  .viewfinder .corners > span::before { bottom: -3px; left: -3px; border-right: none; border-top: none; }
+  .viewfinder .corners > span::after { bottom: -3px; right: -3px; border-left: none; border-top: none; }
+
+  .shutter {
+    width: 72px;
+    height: 72px;
+    background: #fff;
+    border-radius: 50%;
+    border: 4px solid #FF6600;
+    margin: 20px auto 0;
+  }
+
+  .ocr-preview {
+    background: #1a1a1a;
+    color: #aaa;
+    font-size: 13px;
+    padding: 12px;
+    text-align: center;
+    margin: 12px 24px;
+    border: 2px dashed #444;
+  }
+
+  /* Mic waveform */
+  .waveform {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 60px;
+    margin: 20px 0;
+  }
+  .waveform span {
+    width: 6px;
+    background: #FF6600;
+    border-radius: 3px;
+  }
+  .waveform span:nth-child(1) { height: 16px; }
+  .waveform span:nth-child(2) { height: 32px; }
+  .waveform span:nth-child(3) { height: 48px; }
+  .waveform span:nth-child(4) { height: 36px; }
+  .waveform span:nth-child(5) { height: 52px; }
+  .waveform span:nth-child(6) { height: 24px; }
+  .waveform span:nth-child(7) { height: 40px; }
+  .waveform span:nth-child(8) { height: 20px; }
+  .waveform span:nth-child(9) { height: 36px; }
+
+  /* Progress for time */
+  .timeline {
+    height: 16px;
+    background: #eee;
+    border: 2px solid #000;
+    margin-top: 8px;
+    position: relative;
+  }
+  .timeline .fill { height: 100%; background: #00B864; }
+  .timeline.warn .fill { background: #FFB800; }
+  .timeline.danger .fill { background: #D32F2F; }
+  .timeline .marker {
+    position: absolute;
+    top: -6px;
+    width: 4px;
+    height: 24px;
+    background: #000;
+  }
+
+  /* Status row layout */
+  .status-big {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 8px 0;
+  }
+  .status-label { font-size: 36px; font-weight: 900; letter-spacing: -0.02em; }
+
+  /* Emergency card grid */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 12px;
+    padding: 12px 0;
+  }
+  .info-cell .v { font-size: 28px; font-weight: 900; line-height: 1; }
+  .info-cell .l { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #666; margin-top: 4px; }
+  .dark .info-cell .l { color: #888; }
+
+  /* Top tiny header */
+  .tinyhead {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #FF6600;
+    margin-bottom: 16px;
+  }
+
+  /* Background contour (subtle) */
+  .contour-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>TrailKeeper · UI 목업</h1>
+  <p class="subtitle">아웃도어 안전 보조기 · 디자인 방향 검토용 · 11개 화면</p>
+</header>
+
+<div class="principles">
+  <h2>디자인 원칙</h2>
+  <ul>
+    <li>한 화면 정보 3~5개</li>
+    <li>굵은 선, 큰 도형, 큰 숫자</li>
+    <li>흑백 베이스 + 알파인 오렌지 #FF6600</li>
+    <li>색이 아닌 도형(▲◆●)으로 상태 구분</li>
+    <li>0.5초 흘낏 인식</li>
+    <li>단일 액션 버튼 (화면당 1)</li>
+    <li>모드 자동 전환 (낮/표준/야간)</li>
+    <li>장갑/한 손 조작 가능</li>
+  </ul>
+</div>
+
+<!-- ============= ONBOARDING ============= -->
+<div class="section-title">1. 산행 시작</div>
+<div class="grid">
+
+  <!-- Screen 1: Mode Select -->
+  <div class="screen-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="tinyhead">산행 시작</div>
+        <div class="med" style="margin-bottom: 24px;">어떤 산행인가요?</div>
+
+        <div class="mode-card">
+          <div class="huge">당일</div>
+          <div class="small" style="margin-top: 8px; color: #666;">하산 시각 중심</div>
+        </div>
+
+        <div class="mode-card">
+          <div class="huge">종주</div>
+          <div class="small" style="margin-top: 8px; color: #666;">스테이지·다일 계획</div>
+        </div>
+
+        <div class="spacer"></div>
+        <div class="micro">설정은 언제든 변경 가능</div>
+      </div>
+    </div>
+    <div class="label">1. 모드 선택</div>
+    <div class="caption">큰 글자만, 단 두 선택지. 첫 진입의 마찰 최소화.</div>
+  </div>
+
+  <!-- Screen 2: Start Calibration -->
+  <div class="screen-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="tinyhead">시작점 보정</div>
+        <div class="med" style="margin-bottom: 32px;">표지판을<br>사진으로</div>
+
+        <div style="flex: 1; display: flex; align-items: center; justify-content: center;">
+          <svg width="160" height="160" viewBox="0 0 100 100" fill="none" stroke="#000" stroke-width="6" stroke-linecap="square">
+            <rect x="20" y="25" width="60" height="42"/>
+            <circle cx="50" cy="46" r="10"/>
+            <rect x="42" y="20" width="16" height="6"/>
+          </svg>
+        </div>
+
+        <div class="small" style="text-align: center; color: #666; margin-bottom: 16px;">
+          또는 GPS 1회 픽스로 자동 시작
+        </div>
+
+        <div class="btn orange">📷 표지판 찍기</div>
+        <div class="btn outline">건너뛰기</div>
+      </div>
+    </div>
+    <div class="label">2. 시작점 캘리브레이션</div>
+    <div class="caption">출발지 고도 보정. 사진이 가장 정확, GPS는 백업.</div>
+  </div>
+
+</div>
+
+<!-- ============= DAY MODE MAIN ============= -->
+<div class="section-title">2. 메인 화면 — 당일 산행</div>
+<div class="grid">
+
+  <!-- Screen 3: Main - GOOD -->
+  <div class="screen-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="tinyhead">남은 햇빛</div>
+        <div class="mega">3:24</div>
+        <div class="timeline" style="margin-top: 16px;">
+          <div class="fill" style="width: 70%;"></div>
+          <div class="marker" style="left: 55%;"></div>
+        </div>
+        <div class="micro" style="margin-top: 8px;">하산 시작 권장 16:00</div>
+
+        <div class="block" style="margin-top: 8px;">
+          <div class="status-big">
+            <svg width="64" height="64" viewBox="0 0 64 64">
+              <polygon points="32,8 60,56 4,56" fill="#00B864" stroke="#000" stroke-width="4" stroke-linejoin="miter"/>
+            </svg>
+            <div class="status-label">양호</div>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="huge">850<span class="unit"> m</span></div>
+          <div class="micro">현재 고도 · 정상 1280m</div>
+        </div>
+
+        <div class="spacer"></div>
+        <div class="btn">📷 표지판</div>
+      </div>
+    </div>
+    <div class="label">3. 메인 · 양호</div>
+    <div class="caption">남은 햇빛 큰 숫자 + 상태 도형(▲) + 고도. 흘낏 보고 안심.</div>
+  </div>
+
+  <!-- Screen 4: Main - CAUTION -->
+  <div class="screen-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="tinyhead">남은 햇빛</div>
+        <div class="mega">1:48</div>
+        <div class="timeline warn">
+          <div class="fill" style="width: 30%;"></div>
+          <div class="marker" style="left: 22%;"></div>
+        </div>
+        <div class="micro" style="margin-top: 8px;">하산 시작 권장 16:00 (12분 후)</div>
+
+        <div class="block" style="margin-top: 8px;">
+          <div class="status-big">
+            <svg width="64" height="64" viewBox="0 0 64 64">
+              <polygon points="32,4 60,32 32,60 4,32" fill="#FFB800" stroke="#000" stroke-width="4" stroke-linejoin="miter"/>
+            </svg>
+            <div class="status-label">서두르세요</div>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="med" style="line-height: 1.1;">기압 -3.2hPa<br>3시간 내</div>
+          <div class="micro" style="margin-top: 8px;">강수 가능성 상승</div>
+        </div>
+
+        <div class="spacer"></div>
+        <div class="btn">하산 경로 보기</div>
+      </div>
+    </div>
+    <div class="label">4. 메인 · 주의</div>
+    <div class="caption">상태 도형 ◆ + 기상 정보. 행동 권고 톤이 한 단계 강해짐.</div>
+  </div>
+
+  <!-- Screen 5: Main - DANGER (Alert) -->
+  <div class="screen-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen alert">
+        <div class="tinyhead" style="color: rgba(255,255,255,0.8);">긴급</div>
+
+        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px;">
+          <svg width="80" height="80" viewBox="0 0 64 64" style="align-self: flex-start;">
+            <circle cx="32" cy="32" r="26" fill="#fff" stroke="#fff" stroke-width="4"/>
+            <text x="32" y="44" font-size="36" font-weight="900" text-anchor="middle" fill="#D32F2F">!</text>
+          </svg>
+
+          <div>
+            <div class="mega" style="font-size: 72px;">지금</div>
+            <div class="mega" style="font-size: 72px;">하산</div>
+          </div>
+
+          <div class="med" style="line-height: 1.2;">마지노선<br>10분 전</div>
+        </div>
+
+        <div class="btn">확인했습니다</div>
+      </div>
+    </div>
+    <div class="label">5. 메인 · 위험</div>
+    <div class="caption">화면 전체가 경고색. 햅틱 + 음성 동시. 결정만 요구.</div>
+  </div>
+
+  <!-- Screen 6: Night Mode -->
+  <div class="screen-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen night">
+        <div class="tinyhead" style="color: #D32F2F;">야간 모드</div>
+        <div class="mega">22:14</div>
+        <div class="micro" style="color: #D32F2F;">현재 시각 · 일출 05:23</div>
+
+        <div class="block" style="margin-top: 16px; border-top-color: #D32F2F;">
+          <div class="status-big">
+            <svg width="64" height="64" viewBox="0 0 64 64">
+              <polygon points="32,8 60,56 4,56" fill="none" stroke="#D32F2F" stroke-width="5"/>
+            </svg>
+            <div class="status-label">캠프</div>
+          </div>
+          <div class="small" style="margin-top: 12px; color: #D32F2F;">기압 안정 · 강수 없음</div>
+        </div>
+
+        <div class="block">
+          <div class="huge">1220<span class="unit"> m</span></div>
+          <div class="micro" style="color: #D32F2F;">캠프 고도</div>
+        </div>
+
+        <div class="spacer"></div>
+        <div class="btn">알람 설정 04:30</div>
+      </div>
+    </div>
+    <div class="label">6. 야간 모드</div>
+    <div class="caption">검정 배경 + 적색 (암순응 보존). 일몰 후 자동 전환.</div>
+  </div>
+
+</div>
+
+<!-- ============= CHECKPOINT FLOW ============= -->
+<div class="section-title">3. 표지판 보정 흐름</div>
+<div class="grid">
+
+  <!-- Screen 7: Camera Viewfinder -->
+  <div class="screen-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen camera">
+        <div style="padding: 0 24px 16px; display: flex; justify-content: space-between; align-items: center;">
+          <div class="micro" style="color: #fff;">표지판 촬영</div>
+          <div class="micro" style="color: #aaa;">취소</div>
+        </div>
+
+        <div class="viewfinder">
+          <span class="corners"><span></span></span>
+          <svg width="100" height="100" viewBox="0 0 100 100" fill="none" stroke="#FF6600" stroke-width="4">
+            <rect x="20" y="30" width="60" height="36" stroke-dasharray="6 4"/>
+            <text x="50" y="55" font-size="14" font-weight="900" text-anchor="middle" fill="#FF6600">해발 850m</text>
+          </svg>
+          <div class="small" style="color: #aaa; padding: 0 20px; text-align: center;">표지판이<br>프레임 안에<br>들어오게</div>
+        </div>
+
+        <div class="shutter"></div>
+        <div class="micro" style="text-align: center; color: #aaa; margin-top: 12px;">탭 또는 음량버튼</div>
+      </div>
+    </div>
+    <div class="label">7. 카메라 뷰파인더</div>
+    <div class="caption">큰 셔터 + 가이드 프레임. 장갑·한 손으로 조작.</div>
+  </div>
+
+  <!-- Screen 8: OCR Confirm -->
+  <div class="screen-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="tinyhead">인식 결과</div>
+
+        <div class="ocr-preview">[표지판 미리보기]</div>
+
+        <div style="margin: 16px 0;">
+          <div class="micro">자동 인식</div>
+          <div class="mega" style="font-size: 96px;">850<span class="unit"> m</span></div>
+        </div>
+
+        <div class="small" style="color: #666; line-height: 1.5;">
+          "해발 850 m"<br>
+          신뢰도 높음
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="btn-group">
+          <div class="btn outline">🎤 수정</div>
+          <div class="btn orange">확인</div>
+        </div>
+      </div>
+    </div>
+    <div class="label">8. OCR 결과 확인</div>
+    <div class="caption">큰 숫자 = 결과. 수정/확인 두 액션만. 절대 자동 확정 안 함.</div>
+  </div>
+
+  <!-- Screen 9: Voice Correction -->
+  <div class="screen-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen dark">
+        <div class="tinyhead light">음성 수정</div>
+
+        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 24px;">
+
+          <svg width="100" height="100" viewBox="0 0 64 64" fill="none" stroke="#FF6600" stroke-width="4">
+            <rect x="24" y="8" width="16" height="32" rx="8"/>
+            <path d="M 16 32 Q 16 48 32 48 Q 48 48 48 32"/>
+            <line x1="32" y1="48" x2="32" y2="60"/>
+            <line x1="22" y1="60" x2="42" y2="60"/>
+          </svg>
+
+          <div class="med">말씀하세요</div>
+
+          <div class="waveform">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="small" style="color: #aaa;">"팔백오십 미터"</div>
+        </div>
+
+        <div class="btn">완료</div>
+      </div>
+    </div>
+    <div class="label">9. 음성 수정</div>
+    <div class="caption">큰 마이크 + 파형. 타이핑 절대 강요 안 함. 오프라인 STT.</div>
+  </div>
+
+</div>
+
+<!-- ============= ADVANCED ============= -->
+<div class="section-title">4. 종주 모드 · 응급</div>
+<div class="grid">
+
+  <!-- Screen 10: Through-hike Main -->
+  <div class="screen-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="tinyhead">종주 · 3일차</div>
+
+        <div class="block">
+          <div class="micro">다음 대피소까지</div>
+          <div class="mega" style="font-size: 76px;">2:40</div>
+          <div class="micro">도착 14:30 · 일몰 18:42</div>
+        </div>
+
+        <div class="block">
+          <div class="status-big">
+            <svg width="56" height="56" viewBox="0 0 64 64">
+              <polygon points="32,8 60,56 4,56" fill="#00B864" stroke="#000" stroke-width="4" stroke-linejoin="miter"/>
+            </svg>
+            <div class="med">진행 양호</div>
+          </div>
+          <div class="small" style="color: #666; margin-top: 8px;">기압 안정 · 페이스 정상</div>
+        </div>
+
+        <div class="block">
+          <div class="micro">내일 일출</div>
+          <div class="big">05:22</div>
+          <div class="micro" style="margin-top: 4px;">알람 04:30 예정</div>
+        </div>
+
+        <div class="spacer"></div>
+        <div class="btn outline">스테이지 전체</div>
+      </div>
+    </div>
+    <div class="label">10. 종주 모드 메인</div>
+    <div class="caption">시야가 다일. 다음 대피소·내일 일출이 1차 정보.</div>
+  </div>
+
+  <!-- Screen 11: Emergency Card -->
+  <div class="screen-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen dark">
+        <div class="tinyhead" style="color: #FF6600;">⚠ 응급 정보</div>
+
+        <div class="info-grid">
+          <div class="info-cell">
+            <div class="v" style="color: #FF6600;">850<span style="font-size: 14px;"> m</span></div>
+            <div class="l">현재 고도</div>
+          </div>
+          <div class="info-cell">
+            <div class="v">14:22</div>
+            <div class="l">현재 시각</div>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-cell">
+            <div class="v" style="font-size: 22px;">정상 부근<br>표지판</div>
+            <div class="l">마지막 위치</div>
+          </div>
+          <div class="info-cell">
+            <div class="v">13:48</div>
+            <div class="l">확인 시각</div>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-cell">
+            <div class="v">32%</div>
+            <div class="l">배터리</div>
+          </div>
+          <div class="info-cell">
+            <div class="v">09:15</div>
+            <div class="l">산행 시작</div>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-cell">
+            <div class="v" style="font-size: 22px;">1013 hPa<br>↓ 2.1</div>
+            <div class="l">기압 / 3h</div>
+          </div>
+          <div class="info-cell">
+            <div class="v">18:42</div>
+            <div class="l">일몰</div>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+        <div class="btn orange">📷 화면 캡처</div>
+      </div>
+    </div>
+    <div class="label">11. 응급 카드</div>
+    <div class="caption">구조 요청 시 한 화면. 캡처하여 전송 또는 구조대에 보여줌.</div>
+  </div>
+
+</div>
+
+<footer style="max-width: 1200px; margin: 80px auto 0; color: #666; font-size: 13px; text-align: center;">
+  목업은 디자인 방향 검토용 · 실제 폰트·간격·아이콘은 구현 단계에서 정밀 조정
+</footer>
+
+</body>
+</html>

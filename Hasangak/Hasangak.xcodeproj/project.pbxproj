@@ -1,0 +1,503 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00659AA579401D22295E6597 /* ModeSelectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2B6D2FD2D90ACE8FF4969B1 /* ModeSelectView.swift */; };
+		04B162325435A427EE03F0BD /* AltitudeOCR.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A2E2125552886CB8ACFF4CC /* AltitudeOCR.swift */; };
+		09DE18F0174C83D33A3A63D4 /* Naismith.swift in Sources */ = {isa = PBXBuildFile; fileRef = C54A55C05C25CF1F46574FC6 /* Naismith.swift */; };
+		238392480C5C2448E5698844 /* StatusShapeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43D0E27D4E7DEB1746C5C7DB /* StatusShapeView.swift */; };
+		34C629D1939F465B32B7B297 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FD72FEF17BEF075A65ADC45 /* Persistence.swift */; };
+		36E8F1614BC9127FB540F37D /* PressureGraphView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19E5EDBFC078D6EB00FE72E9 /* PressureGraphView.swift */; };
+		3AE51DBF2A3451E281323F6A /* SpeechRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94AC128868BD31528A2C649E /* SpeechRecognizer.swift */; };
+		4A14325EC4DD82EF9B729DF6 /* Router.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86DEEA92110291000C7A0BBF /* Router.swift */; };
+		54CE6C9A6BF42C39177F46D9 /* CameraScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 122993AE4F8BBC1298355DFA /* CameraScreen.swift */; };
+		55451DB929C5F0CEAB7485BE /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F529306C1C6E43477057151 /* Haptics.swift */; };
+		58B5297A32515601CFE1D41C /* Astronomy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23165917DCB0B298D2909B6B /* Astronomy.swift */; };
+		62190BB2949DA9286628D5A0 /* VoiceCorrectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F19604508E149CD1DB6409AE /* VoiceCorrectView.swift */; };
+		73C6FF4420578AB5C488B131 /* BlockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15899F11DF669E9533B3540F /* BlockView.swift */; };
+		914AC4DDC8A24550E6844449 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BE654E21103CA1DD8439BD6 /* MainView.swift */; };
+		968A25972CB8474F829BB8D2 /* Guides.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38F006DD3B193984BF406BA6 /* Guides.swift */; };
+		99A9824EF0C353C5066D1EB5 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D81EFCD0CAD04ACEB7769150 /* AppStore.swift */; };
+		9A07A3A080B60734E8A12058 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A89609D389BF71EDC723A5B /* RootView.swift */; };
+		A56D38A6B97E109CE19F8EF1 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDF86B915D5C4FE2BBC61EDE /* Theme.swift */; };
+		A7B2B016FA4C6C0A6F50AA2A /* AppButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC45EBB140E5914D3B3DF1D /* AppButton.swift */; };
+		AEF1198F4B1FCAA1529CCCA0 /* HasangakApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78F507792573645804C147E0 /* HasangakApp.swift */; };
+		B079341E462C0DAF8C89A604 /* TimelineBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA4FDD006E79414E8CE551F7 /* TimelineBar.swift */; };
+		C0977B44D1F6D1B427A60F6F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DB29FEBF7DBF6CB48D8D18BA /* Assets.xcassets */; };
+		C246F008411E5D9072C83685 /* EmergencyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EDCEC4F74EAA772AA6BB2FF /* EmergencyView.swift */; };
+		C4F2825D7EC1134C2A11FA79 /* Zambretti.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4B3F305D5970FB8C6C47095 /* Zambretti.swift */; };
+		CBDFF92489B7CD2E517A15BE /* TextRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5259F2496E681D228B3E84E1 /* TextRecognizer.swift */; };
+		CEAC90D24A0C6E501A4CCF89 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6266EF7BDDB1B97489E00FE5 /* SettingsView.swift */; };
+		D546E2C3E805F68E6DA15284 /* ManualAltitudeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C06B8F8225E278FDC78FAEB1 /* ManualAltitudeView.swift */; };
+		E565DE5A52505E22272BD967 /* ScreenContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03B2AC31F15D94D3481EDA22 /* ScreenContainer.swift */; };
+		FB0202B7C0DBC632BE879D10 /* CalibrateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68B4A053A0CE85536597136C /* CalibrateView.swift */; };
+		FD66553F62C7F029A3261584 /* ConfirmOcrView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B843BA7D953E904ECBCB1BD /* ConfirmOcrView.swift */; };
+		FF24FFAB127FDD31EBF97D76 /* BarometerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 547B680A4F998C578FEAC80B /* BarometerService.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		03B2AC31F15D94D3481EDA22 /* ScreenContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenContainer.swift; sourceTree = "<group>"; };
+		122993AE4F8BBC1298355DFA /* CameraScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraScreen.swift; sourceTree = "<group>"; };
+		15899F11DF669E9533B3540F /* BlockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockView.swift; sourceTree = "<group>"; };
+		19E5EDBFC078D6EB00FE72E9 /* PressureGraphView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PressureGraphView.swift; sourceTree = "<group>"; };
+		1A89609D389BF71EDC723A5B /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		23165917DCB0B298D2909B6B /* Astronomy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Astronomy.swift; sourceTree = "<group>"; };
+		38F006DD3B193984BF406BA6 /* Guides.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Guides.swift; sourceTree = "<group>"; };
+		3A2E2125552886CB8ACFF4CC /* AltitudeOCR.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AltitudeOCR.swift; sourceTree = "<group>"; };
+		43D0E27D4E7DEB1746C5C7DB /* StatusShapeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusShapeView.swift; sourceTree = "<group>"; };
+		4EDCEC4F74EAA772AA6BB2FF /* EmergencyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmergencyView.swift; sourceTree = "<group>"; };
+		5259F2496E681D228B3E84E1 /* TextRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextRecognizer.swift; sourceTree = "<group>"; };
+		547B680A4F998C578FEAC80B /* BarometerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarometerService.swift; sourceTree = "<group>"; };
+		5B843BA7D953E904ECBCB1BD /* ConfirmOcrView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmOcrView.swift; sourceTree = "<group>"; };
+		6266EF7BDDB1B97489E00FE5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		68B4A053A0CE85536597136C /* CalibrateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalibrateView.swift; sourceTree = "<group>"; };
+		78F507792573645804C147E0 /* HasangakApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HasangakApp.swift; sourceTree = "<group>"; };
+		7BE654E21103CA1DD8439BD6 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		7F529306C1C6E43477057151 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		7FD72FEF17BEF075A65ADC45 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
+		86DEEA92110291000C7A0BBF /* Router.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Router.swift; sourceTree = "<group>"; };
+		89CCFBC24E02B30D712F6EFC /* Hasangak.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Hasangak.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		94AC128868BD31528A2C649E /* SpeechRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognizer.swift; sourceTree = "<group>"; };
+		B4B3F305D5970FB8C6C47095 /* Zambretti.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Zambretti.swift; sourceTree = "<group>"; };
+		BA4FDD006E79414E8CE551F7 /* TimelineBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineBar.swift; sourceTree = "<group>"; };
+		BDF86B915D5C4FE2BBC61EDE /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		C06B8F8225E278FDC78FAEB1 /* ManualAltitudeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManualAltitudeView.swift; sourceTree = "<group>"; };
+		C2B6D2FD2D90ACE8FF4969B1 /* ModeSelectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModeSelectView.swift; sourceTree = "<group>"; };
+		C54A55C05C25CF1F46574FC6 /* Naismith.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Naismith.swift; sourceTree = "<group>"; };
+		D81EFCD0CAD04ACEB7769150 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
+		DB29FEBF7DBF6CB48D8D18BA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F19604508E149CD1DB6409AE /* VoiceCorrectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceCorrectView.swift; sourceTree = "<group>"; };
+		FCC45EBB140E5914D3B3DF1D /* AppButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppButton.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		2837BEC199C5B2E434467B56 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				89CCFBC24E02B30D712F6EFC /* Hasangak.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		63868B4242229B4115E780EB /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				FCC45EBB140E5914D3B3DF1D /* AppButton.swift */,
+				15899F11DF669E9533B3540F /* BlockView.swift */,
+				7F529306C1C6E43477057151 /* Haptics.swift */,
+				19E5EDBFC078D6EB00FE72E9 /* PressureGraphView.swift */,
+				03B2AC31F15D94D3481EDA22 /* ScreenContainer.swift */,
+				43D0E27D4E7DEB1746C5C7DB /* StatusShapeView.swift */,
+				BA4FDD006E79414E8CE551F7 /* TimelineBar.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		7647042282C54E3A02A810A8 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				78F507792573645804C147E0 /* HasangakApp.swift */,
+				1A89609D389BF71EDC723A5B /* RootView.swift */,
+				86DEEA92110291000C7A0BBF /* Router.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		88A97FD8176BADF0F57E96AE /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				68B4A053A0CE85536597136C /* CalibrateView.swift */,
+				122993AE4F8BBC1298355DFA /* CameraScreen.swift */,
+				5B843BA7D953E904ECBCB1BD /* ConfirmOcrView.swift */,
+				4EDCEC4F74EAA772AA6BB2FF /* EmergencyView.swift */,
+				7BE654E21103CA1DD8439BD6 /* MainView.swift */,
+				C06B8F8225E278FDC78FAEB1 /* ManualAltitudeView.swift */,
+				C2B6D2FD2D90ACE8FF4969B1 /* ModeSelectView.swift */,
+				6266EF7BDDB1B97489E00FE5 /* SettingsView.swift */,
+				F19604508E149CD1DB6409AE /* VoiceCorrectView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		9A863B554EF3ED50E34A7721 = {
+			isa = PBXGroup;
+			children = (
+				C709225477A9D7280EE13CCA /* Resources */,
+				9F2F7B3C7085D0B365A70410 /* Sources */,
+				2837BEC199C5B2E434467B56 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9F2F7B3C7085D0B365A70410 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				7647042282C54E3A02A810A8 /* App */,
+				63868B4242229B4115E780EB /* Components */,
+				EE59507B6FB652E90BA1E30A /* Logic */,
+				A6969654462B1B2D91CE0CE3 /* Services */,
+				B7650A398A61C17EE45FEF1D /* Store */,
+				E1A2DEC6DCA4078C6480284E /* Theme */,
+				88A97FD8176BADF0F57E96AE /* Views */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		A6969654462B1B2D91CE0CE3 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				547B680A4F998C578FEAC80B /* BarometerService.swift */,
+				7FD72FEF17BEF075A65ADC45 /* Persistence.swift */,
+				94AC128868BD31528A2C649E /* SpeechRecognizer.swift */,
+				5259F2496E681D228B3E84E1 /* TextRecognizer.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		B7650A398A61C17EE45FEF1D /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				D81EFCD0CAD04ACEB7769150 /* AppStore.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		C709225477A9D7280EE13CCA /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				DB29FEBF7DBF6CB48D8D18BA /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		E1A2DEC6DCA4078C6480284E /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				BDF86B915D5C4FE2BBC61EDE /* Theme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		EE59507B6FB652E90BA1E30A /* Logic */ = {
+			isa = PBXGroup;
+			children = (
+				3A2E2125552886CB8ACFF4CC /* AltitudeOCR.swift */,
+				23165917DCB0B298D2909B6B /* Astronomy.swift */,
+				38F006DD3B193984BF406BA6 /* Guides.swift */,
+				C54A55C05C25CF1F46574FC6 /* Naismith.swift */,
+				B4B3F305D5970FB8C6C47095 /* Zambretti.swift */,
+			);
+			path = Logic;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8295FB5EACE12EE8BF1BAAA4 /* Hasangak */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7054C6CB9654307FFAC5428B /* Build configuration list for PBXNativeTarget "Hasangak" */;
+			buildPhases = (
+				7149A893025CBAC4F9D38BD3 /* Sources */,
+				B7901C954080F32DAFC799BB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Hasangak;
+			packageProductDependencies = (
+			);
+			productName = Hasangak;
+			productReference = 89CCFBC24E02B30D712F6EFC /* Hasangak.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CE0AAD8225401A862A6F64F6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					8295FB5EACE12EE8BF1BAAA4 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = A4ED8E18CD2BEC75C8299C22 /* Build configuration list for PBXProject "Hasangak" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 9A863B554EF3ED50E34A7721;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2837BEC199C5B2E434467B56 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8295FB5EACE12EE8BF1BAAA4 /* Hasangak */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B7901C954080F32DAFC799BB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0977B44D1F6D1B427A60F6F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7149A893025CBAC4F9D38BD3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				04B162325435A427EE03F0BD /* AltitudeOCR.swift in Sources */,
+				A7B2B016FA4C6C0A6F50AA2A /* AppButton.swift in Sources */,
+				99A9824EF0C353C5066D1EB5 /* AppStore.swift in Sources */,
+				58B5297A32515601CFE1D41C /* Astronomy.swift in Sources */,
+				FF24FFAB127FDD31EBF97D76 /* BarometerService.swift in Sources */,
+				73C6FF4420578AB5C488B131 /* BlockView.swift in Sources */,
+				FB0202B7C0DBC632BE879D10 /* CalibrateView.swift in Sources */,
+				54CE6C9A6BF42C39177F46D9 /* CameraScreen.swift in Sources */,
+				FD66553F62C7F029A3261584 /* ConfirmOcrView.swift in Sources */,
+				C246F008411E5D9072C83685 /* EmergencyView.swift in Sources */,
+				968A25972CB8474F829BB8D2 /* Guides.swift in Sources */,
+				55451DB929C5F0CEAB7485BE /* Haptics.swift in Sources */,
+				AEF1198F4B1FCAA1529CCCA0 /* HasangakApp.swift in Sources */,
+				914AC4DDC8A24550E6844449 /* MainView.swift in Sources */,
+				D546E2C3E805F68E6DA15284 /* ManualAltitudeView.swift in Sources */,
+				00659AA579401D22295E6597 /* ModeSelectView.swift in Sources */,
+				09DE18F0174C83D33A3A63D4 /* Naismith.swift in Sources */,
+				34C629D1939F465B32B7B297 /* Persistence.swift in Sources */,
+				36E8F1614BC9127FB540F37D /* PressureGraphView.swift in Sources */,
+				9A07A3A080B60734E8A12058 /* RootView.swift in Sources */,
+				4A14325EC4DD82EF9B729DF6 /* Router.swift in Sources */,
+				E565DE5A52505E22272BD967 /* ScreenContainer.swift in Sources */,
+				CEAC90D24A0C6E501A4CCF89 /* SettingsView.swift in Sources */,
+				3AE51DBF2A3451E281323F6A /* SpeechRecognizer.swift in Sources */,
+				238392480C5C2448E5698844 /* StatusShapeView.swift in Sources */,
+				CBDFF92489B7CD2E517A15BE /* TextRecognizer.swift in Sources */,
+				A56D38A6B97E109CE19F8EF1 /* Theme.swift in Sources */,
+				B079341E462C0DAF8C89A604 /* TimelineBar.swift in Sources */,
+				62190BB2949DA9286628D5A0 /* VoiceCorrectView.swift in Sources */,
+				C4F2825D7EC1134C2A11FA79 /* Zambretti.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		3842D22525BAFAFBE341E80A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		839BEED3B213BE995A705491 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "하산각";
+				INFOPLIST_KEY_NSCameraUsageDescription = "산악 표지판의 해발 고도를 자동으로 읽기 위해 카메라를 사용합니다. 사진은 폰을 떠나지 않습니다.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "고도를 음성으로 수정하기 위해 마이크를 사용합니다. 음성은 기기 안에서만 처리됩니다.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "기압계로 기상 변화와 고도 변화를 추정하기 위해 모션 센서를 사용합니다.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "고도 숫자를 음성으로 입력하기 위해 온디바이스 음성 인식을 사용합니다.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hasangak.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		B249FC3C42C2007E76C8867D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "하산각";
+				INFOPLIST_KEY_NSCameraUsageDescription = "산악 표지판의 해발 고도를 자동으로 읽기 위해 카메라를 사용합니다. 사진은 폰을 떠나지 않습니다.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "고도를 음성으로 수정하기 위해 마이크를 사용합니다. 음성은 기기 안에서만 처리됩니다.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "기압계로 기상 변화와 고도 변화를 추정하기 위해 모션 센서를 사용합니다.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "고도 숫자를 음성으로 입력하기 위해 온디바이스 음성 인식을 사용합니다.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hasangak.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		DDF581A74C1FDFF19F3DE51A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7054C6CB9654307FFAC5428B /* Build configuration list for PBXNativeTarget "Hasangak" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B249FC3C42C2007E76C8867D /* Debug */,
+				839BEED3B213BE995A705491 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A4ED8E18CD2BEC75C8299C22 /* Build configuration list for PBXProject "Hasangak" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DDF581A74C1FDFF19F3DE51A /* Debug */,
+				3842D22525BAFAFBE341E80A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = CE0AAD8225401A862A6F64F6 /* Project object */;
+}

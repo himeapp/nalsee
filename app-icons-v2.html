@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하산각 — 아이콘 01 변형안</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1a1a1a;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+    padding: 48px 32px;
+    color: #fff;
+    line-height: 1.4;
+  }
+  header { max-width: 1280px; margin: 0 auto 32px; }
+  h1 { font-size: 30px; margin-bottom: 8px; font-weight: 900; }
+  .subtitle { color: #aaa; font-size: 15px; }
+
+  .baseline {
+    max-width: 1280px;
+    margin: 0 auto 40px;
+    background: #2a2a2a;
+    padding: 18px 24px;
+    border-left: 4px solid #FF6600;
+    font-size: 13px;
+    color: #ddd;
+  }
+  .baseline b { color: #fff; }
+
+  .grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 56px 40px;
+  }
+
+  .candidate { display: flex; flex-direction: column; align-items: center; }
+
+  .icon-lg {
+    width: 240px;
+    height: 240px;
+    border-radius: 54px;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+    position: relative;
+  }
+
+  .icon-row { display: flex; align-items: flex-end; gap: 16px; margin-top: 24px; }
+  .icon-sm { width: 88px; height: 88px; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.4); position: relative; }
+  .icon-xs { width: 44px; height: 44px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.4); position: relative; }
+
+  .meta { margin-top: 18px; text-align: center; max-width: 280px; }
+  .meta .name { font-size: 16px; font-weight: 900; letter-spacing: 0.02em; }
+  .meta .desc { font-size: 12px; color: #aaa; margin-top: 6px; line-height: 1.5; }
+  .meta .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    color: #FF6600;
+    border: 1.5px solid #FF6600;
+    padding: 2px 8px;
+    margin-top: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ============ VAR A — 원본 (참조용) ============ */
+  .va {
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .va .ja { font-weight: 900; line-height: 0.85; letter-spacing: -0.06em; color: #000; text-align: center; }
+  .va .bar { position: absolute; bottom: 18%; left: 22%; right: 22%; background: #FF6600; }
+  .va.lg .ja { font-size: 110px; } .va.lg .bar { height: 14px; }
+  .va.sm .ja { font-size: 40px; } .va.sm .bar { height: 5px; }
+  .va.xs .ja { font-size: 20px; } .va.xs .bar { height: 3px; }
+
+  /* ============ VAR B — 색 반전 (검정 베이스) ============ */
+  .vb {
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .vb .ja { font-weight: 900; line-height: 0.85; letter-spacing: -0.06em; color: #fff; text-align: center; }
+  .vb .bar { position: absolute; bottom: 18%; left: 22%; right: 22%; background: #FF6600; }
+  .vb.lg .ja { font-size: 110px; } .vb.lg .bar { height: 14px; }
+  .vb.sm .ja { font-size: 40px; } .vb.sm .bar { height: 5px; }
+  .vb.xs .ja { font-size: 20px; } .vb.xs .bar { height: 3px; }
+
+  /* ============ VAR C — 오렌지 베이스 + 검정 글자 ============ */
+  .vc {
+    background: #FF6600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .vc .ja { font-weight: 900; line-height: 0.85; letter-spacing: -0.06em; color: #000; text-align: center; }
+  .vc .bar { position: absolute; bottom: 18%; left: 22%; right: 22%; background: #000; }
+  .vc.lg .ja { font-size: 110px; } .vc.lg .bar { height: 14px; }
+  .vc.sm .ja { font-size: 40px; } .vc.sm .bar { height: 5px; }
+  .vc.xs .ja { font-size: 20px; } .vc.xs .bar { height: 3px; }
+
+  /* ============ VAR D — 세 글자 "하산각" (3행) ============ */
+  .vd {
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .vd .ja { font-weight: 900; line-height: 0.82; letter-spacing: -0.05em; color: #000; text-align: center; }
+  .vd .bar { position: absolute; bottom: 12%; left: 22%; right: 22%; background: #FF6600; }
+  .vd.lg .ja { font-size: 80px; } .vd.lg .bar { height: 12px; }
+  .vd.sm .ja { font-size: 28px; } .vd.sm .bar { height: 4px; }
+  .vd.xs .ja { font-size: 14px; } .vd.xs .bar { height: 2px; }
+
+  /* ============ VAR E — 가로 배치 "하 산" + 오른쪽 막대 ============ */
+  .ve {
+    background: #fff;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 16%;
+  }
+  .ve .ja { font-weight: 900; line-height: 1; letter-spacing: -0.04em; color: #000; }
+  .ve .bar { position: absolute; right: 0; top: 0; bottom: 0; background: #FF6600; }
+  .ve.lg .ja { font-size: 96px; } .ve.lg .bar { width: 22px; }
+  .ve.sm .ja { font-size: 36px; } .ve.sm .bar { width: 8px; }
+  .ve.xs .ja { font-size: 18px; } .ve.xs .bar { width: 4px; }
+
+  /* ============ VAR F — 상단 오렌지 띠 + 아래 글자 (표지판 스타일) ============ */
+  .vf {
+    background: #fff;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+    padding-bottom: 12%;
+  }
+  .vf .top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    background: #FF6600;
+  }
+  .vf .ja { font-weight: 900; line-height: 0.85; letter-spacing: -0.06em; color: #000; text-align: center; }
+  .vf.lg .top { height: 28%; } .vf.lg .ja { font-size: 96px; }
+  .vf.sm .top { height: 28%; } .vf.sm .ja { font-size: 34px; }
+  .vf.xs .top { height: 28%; } .vf.xs .ja { font-size: 17px; }
+
+  /* ============ VAR G — 큰 "하" 한 글자 + 작은 산 ============ */
+  .vg {
+    background: #fff;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vg .ha { font-weight: 900; color: #000; line-height: 0.9; letter-spacing: -0.06em; }
+  .vg .san {
+    position: absolute;
+    bottom: 14%; right: 18%;
+    font-weight: 900; color: #FF6600;
+    line-height: 1;
+  }
+  .vg.lg .ha { font-size: 180px; } .vg.lg .san { font-size: 36px; }
+  .vg.sm .ha { font-size: 68px; } .vg.sm .san { font-size: 14px; bottom: 12%; right: 14%; }
+  .vg.xs .ha { font-size: 32px; } .vg.xs .san { display: none; }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>하산각 — 아이콘 01 변형안</h1>
+  <div class="subtitle">"세로 한글 + 오렌지 바" 컨셉의 색·구성·글자수 변주</div>
+</header>
+
+<div class="baseline">
+  <b>고정 요소</b>: 굵은 Weight 900 / 자간 -0.04~-0.06em / 흑·백·오렌지 #FF6600 3색 한정 / 둥근 모서리 없음 (iOS 마스크만 적용)
+</div>
+
+<div class="grid">
+
+  <!-- VAR A -->
+  <div class="candidate">
+    <div class="icon-lg va lg">
+      <div class="ja">하<br>산</div>
+      <div class="bar"></div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-sm va sm"><div class="ja">하<br>산</div><div class="bar"></div></div>
+      <div class="icon-xs va xs"><div class="ja">하<br>산</div><div class="bar"></div></div>
+    </div>
+    <div class="meta">
+      <div class="name">A · 원본</div>
+      <div class="desc">참조용 — 첫 제안 그대로. 화이트 + 검정 글자 + 아래 오렌지 바.</div>
+      <span class="tag">BASELINE</span>
+    </div>
+  </div>
+
+  <!-- VAR B -->
+  <div class="candidate">
+    <div class="icon-lg vb lg">
+      <div class="ja">하<br>산</div>
+      <div class="bar"></div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-sm vb sm"><div class="ja">하<br>산</div><div class="bar"></div></div>
+      <div class="icon-xs vb xs"><div class="ja">하<br>산</div><div class="bar"></div></div>
+    </div>
+    <div class="meta">
+      <div class="name">B · 색 반전</div>
+      <div class="desc">검정 베이스 + 흰 글자 + 오렌지 바. 야간 모드/다크 OS와 톤이 일치. 화면 안에서 가장 묵직.</div>
+      <span class="tag">DARK</span>
+    </div>
+  </div>
+
+  <!-- VAR C -->
+  <div class="candidate">
+    <div class="icon-lg vc lg">
+      <div class="ja">하<br>산</div>
+      <div class="bar"></div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-sm vc sm"><div class="ja">하<br>산</div><div class="bar"></div></div>
+      <div class="icon-xs vc xs"><div class="ja">하<br>산</div><div class="bar"></div></div>
+    </div>
+    <div class="meta">
+      <div class="name">C · 오렌지 풀필</div>
+      <div class="desc">오렌지 전면 + 검정 글자/바. 폴더 안 작은 사이즈에서 가장 눈에 띔. 약간 "긴급"한 톤이 됨.</div>
+      <span class="tag">HIGH VISIBILITY</span>
+    </div>
+  </div>
+
+  <!-- VAR D -->
+  <div class="candidate">
+    <div class="icon-lg vd lg">
+      <div class="ja">하<br>산<br>각</div>
+      <div class="bar"></div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-sm vd sm"><div class="ja">하<br>산<br>각</div><div class="bar"></div></div>
+      <div class="icon-xs vd xs"><div class="ja">하<br>산<br>각</div><div class="bar"></div></div>
+    </div>
+    <div class="meta">
+      <div class="name">D · 세 글자 풀네임</div>
+      <div class="desc">"하산각" 세 글자 모두 노출. 이름 정체성이 가장 명확. 단, 글자가 작아져 44px에서 손해.</div>
+      <span class="tag">FULL NAME</span>
+    </div>
+  </div>
+
+  <!-- VAR E -->
+  <div class="candidate">
+    <div class="icon-lg ve lg">
+      <div class="ja">하<br>산</div>
+      <div class="bar"></div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-sm ve sm"><div class="ja">하<br>산</div><div class="bar"></div></div>
+      <div class="icon-xs ve xs"><div class="ja">하<br>산</div><div class="bar"></div></div>
+    </div>
+    <div class="meta">
+      <div class="name">E · 사이드 바</div>
+      <div class="desc">오렌지 막대를 오른쪽 세로로 옮김. 글자는 왼쪽 정렬, 산악 표지판의 "포스트" 느낌이 더 강해짐.</div>
+      <span class="tag">SIGNPOST</span>
+    </div>
+  </div>
+
+  <!-- VAR F -->
+  <div class="candidate">
+    <div class="icon-lg vf lg">
+      <div class="top"></div>
+      <div class="ja">하<br>산</div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-sm vf sm"><div class="top"></div><div class="ja">하<br>산</div></div>
+      <div class="icon-xs vf xs"><div class="top"></div><div class="ja">하<br>산</div></div>
+    </div>
+    <div class="meta">
+      <div class="name">F · 상단 오렌지 띠</div>
+      <div class="desc">오렌지를 상단으로 옮기고 큰 면적 차지. 도로/등산로 표지판의 색띠 헤더 구조. 상태감이 강함.</div>
+      <span class="tag">BANNER</span>
+    </div>
+  </div>
+
+  <!-- VAR G -->
+  <div class="candidate">
+    <div class="icon-lg vg lg">
+      <div class="ha">하</div>
+      <div class="san">산</div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-sm vg sm"><div class="ha">하</div><div class="san">산</div></div>
+      <div class="icon-xs vg xs"><div class="ha">하</div></div>
+    </div>
+    <div class="meta">
+      <div class="name">G · 큰 하 + 작은 산</div>
+      <div class="desc">"하"를 화면 가득, "산"은 우하단 작게. 폴더 안에서는 "하" 한 글자만 남아 모노그램처럼 작동.</div>
+      <span class="tag">MONOGRAM</span>
+    </div>
+  </div>
+
+</div>
+
+<div style="max-width:1280px; margin: 64px auto 0; padding: 24px 28px; background:#2a2a2a; border-left:4px solid #FF6600;">
+  <h2 style="font-size:16px; font-weight:800; margin-bottom:12px;">제 추천</h2>
+  <ul style="list-style:none; font-size:13px; color:#ddd; line-height:1.7;">
+    <li>→ <b style="color:#fff;">기본은 A 또는 B</b>. 둘 다 사이즈 축소에 강하고, A는 밝은 OS, B는 다크 OS에서 더 자연스러움.</li>
+    <li>→ <b style="color:#fff;">F(상단 띠)</b>는 표지판 메타포를 가장 잘 살리면서 새로운 후보로 가장 강력. 검토 추천.</li>
+    <li>→ <b style="color:#fff;">D(풀네임)</b>는 이름 인지도를 키워야 하는 초기 단계에서 유용하나, 작은 사이즈 가독성은 떨어짐.</li>
+    <li>→ <b style="color:#fff;">G(모노그램)</b>는 가장 모험적 — 폴더에서 "하" 한 글자로 압축되는 디자인. 호불호가 갈릴 수 있음.</li>
+  </ul>
+</div>
+
+</body>
+</html>

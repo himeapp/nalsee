@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하산각 — 앱 아이콘 후보</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1a1a1a;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+    padding: 48px 32px;
+    color: #fff;
+    line-height: 1.4;
+  }
+  header { max-width: 1280px; margin: 0 auto 48px; }
+  h1 { font-size: 32px; margin-bottom: 8px; font-weight: 900; }
+  .subtitle { color: #aaa; font-size: 15px; }
+
+  .principles {
+    max-width: 1280px;
+    margin: 0 auto 48px;
+    background: #2a2a2a;
+    padding: 20px 28px;
+    border-left: 4px solid #FF6600;
+  }
+  .principles h2 { font-size: 16px; margin-bottom: 10px; font-weight: 800; }
+  .principles ul { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 24px; }
+  .principles li { font-size: 13px; color: #ddd; padding-left: 16px; position: relative; }
+  .principles li:before { content: "→"; position: absolute; left: 0; color: #FF6600; }
+
+  .grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 56px 40px;
+  }
+
+  .candidate { display: flex; flex-direction: column; align-items: center; }
+
+  /* Big icon at "real" size */
+  .icon-lg {
+    width: 240px;
+    height: 240px;
+    border-radius: 54px; /* iOS squircle approximation */
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+    position: relative;
+  }
+
+  /* Small icon strip — preview at home-screen sizes */
+  .icon-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .icon-sm {
+    width: 88px;
+    height: 88px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+  .icon-xs {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+
+  .meta { margin-top: 18px; text-align: center; max-width: 280px; }
+  .meta .name {
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+  }
+  .meta .desc { font-size: 12px; color: #aaa; margin-top: 6px; line-height: 1.5; }
+  .meta .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    color: #FF6600;
+    border: 1.5px solid #FF6600;
+    padding: 2px 8px;
+    margin-top: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ============ ICON BACKGROUNDS ============ */
+  .bg-white { background: #fff; }
+  .bg-black { background: #000; }
+  .bg-orange { background: #FF6600; }
+  .bg-cream { background: #F5EFE3; }
+
+  /* ============ ICON 1 — 하산 typography ============ */
+  .ico-1 {
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .ico-1 .ja {
+    font-size: 46%;
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    color: #000;
+    text-align: center;
+  }
+  .ico-1 .bar {
+    position: absolute;
+    bottom: 18%;
+    left: 22%;
+    right: 22%;
+    height: 6%;
+    background: #FF6600;
+  }
+  /* scale-friendly: use vw/em-ish by setting font-size relative to width */
+  .ico-1.lg .ja { font-size: 110px; }
+  .ico-1.lg .bar { height: 14px; }
+  .ico-1.sm .ja { font-size: 40px; }
+  .ico-1.sm .bar { height: 5px; }
+  .ico-1.xs .ja { font-size: 20px; }
+  .ico-1.xs .bar { height: 3px; }
+
+  /* ============ ICON 2 — 하 단일 + 산봉우리 ============ */
+  .ico-2 {
+    background: #000;
+    color: #fff;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ico-2 .peak {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 38%;
+  }
+  .ico-2 .ha {
+    font-weight: 900;
+    color: #FF6600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    position: relative;
+    z-index: 2;
+    transform: translateY(-12%);
+  }
+  .ico-2.lg .ha { font-size: 150px; }
+  .ico-2.sm .ha { font-size: 56px; }
+  .ico-2.xs .ha { font-size: 28px; }
+
+  /* ============ ICON 3 — ▼ 하강 화살표 ============ */
+  .ico-3 {
+    background: #FF6600;
+    color: #000;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  .ico-3 .tri {
+    width: 0; height: 0;
+    border-style: solid;
+  }
+  .ico-3.lg .tri { border-width: 90px 70px 0 70px; border-color: #000 transparent transparent transparent; }
+  .ico-3.sm .tri { border-width: 32px 26px 0 26px; border-color: #000 transparent transparent transparent; }
+  .ico-3.xs .tri { border-width: 16px 13px 0 13px; border-color: #000 transparent transparent transparent; }
+  .ico-3 .lbl {
+    position: absolute;
+    bottom: 18%;
+    font-weight: 900;
+    color: #000;
+    letter-spacing: 0.05em;
+  }
+  .ico-3.lg .lbl { font-size: 20px; }
+  .ico-3.sm .lbl { font-size: 8px; bottom: 12%; }
+  .ico-3.xs .lbl { display: none; }
+
+  /* ============ ICON 4 — 각도 게이지(산 + 내림선) ============ */
+  .ico-4 {
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .ico-4 svg { width: 100%; height: 100%; display: block; }
+
+  /* ============ ICON 5 — 신호등(원/마름모/삼각) 표지판 ============ */
+  .ico-5 {
+    background: #000;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6%;
+    padding: 14% 0;
+  }
+  .ico-5 .shape { display: block; }
+  .ico-5 .circle { background: #FF6600; border-radius: 50%; }
+  .ico-5 .diamond { background: #fff; transform: rotate(45deg); }
+  .ico-5 .triangle {
+    width: 0; height: 0;
+    border-style: solid;
+    border-color: transparent transparent #fff transparent;
+  }
+  .ico-5.lg .circle { width: 56px; height: 56px; }
+  .ico-5.lg .diamond { width: 40px; height: 40px; }
+  .ico-5.lg .triangle { border-width: 0 30px 50px 30px; }
+  .ico-5.sm .circle { width: 20px; height: 20px; }
+  .ico-5.sm .diamond { width: 14px; height: 14px; }
+  .ico-5.sm .triangle { border-width: 0 11px 18px 11px; }
+  .ico-5.xs .circle { width: 10px; height: 10px; }
+  .ico-5.xs .diamond { width: 7px; height: 7px; }
+  .ico-5.xs .triangle { border-width: 0 5px 9px 5px; }
+
+  /* ============ ICON 6 — 표지판 박스(글자 + 모서리 마커) ============ */
+  .ico-6 {
+    background: #F5EFE3;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ico-6 .frame {
+    position: absolute;
+    inset: 12%;
+    border: 6px solid #000;
+  }
+  .ico-6.sm .frame { border-width: 3px; inset: 12%; }
+  .ico-6.xs .frame { border-width: 2px; inset: 12%; }
+  .ico-6 .corner {
+    position: absolute;
+    width: 14%;
+    height: 14%;
+    background: #FF6600;
+  }
+  .ico-6 .corner.tl { top: 4%; left: 4%; }
+  .ico-6 .corner.br { bottom: 4%; right: 4%; }
+  .ico-6 .txt {
+    font-weight: 900;
+    color: #000;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    text-align: center;
+    z-index: 2;
+  }
+  .ico-6.lg .txt { font-size: 76px; }
+  .ico-6.sm .txt { font-size: 28px; }
+  .ico-6.xs .txt { font-size: 14px; }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>하산각 — 앱 아이콘 후보</h1>
+  <div class="subtitle">큰 사이즈(실제 표시 ≈ 240px) / 홈 화면 사이즈(88px) / 폴더 안 사이즈(44px) 3단 미리보기</div>
+</header>
+
+<div class="principles">
+  <h2>적용한 원칙</h2>
+  <ul>
+    <li>알파인 오렌지 #FF6600 — 단일 강조색</li>
+    <li>두꺼운 선 · 큰 글자 · 굵은 폰트 웨이트 900</li>
+    <li>▲ ◆ ● 의 도형 언어 유지</li>
+    <li>장식 없음, 그라데이션 없음, 스킬 라인 없음</li>
+    <li>흑/백/오렌지 + 종이질감 베이지(#F5EFE3) 한정 팔레트</li>
+    <li>작은 사이즈에서도 판독 가능한 실루엣</li>
+  </ul>
+</div>
+
+<div class="grid">
+
+  <!-- =========== 1. TYPOGRAPHY =========== -->
+  <div class="candidate">
+    <div class="icon-lg ico-1 lg">
+      <div class="ja">하<br>산</div>
+      <div class="bar"></div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-sm ico-1 sm">
+        <div class="ja" style="font-size:40px;">하<br>산</div>
+        <div class="bar"></div>
+      </div>
+      <div class="icon-xs ico-1 xs">
+        <div class="ja" style="font-size:20px;">하<br>산</div>
+        <div class="bar"></div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="name">01 · 종서 활자</div>
+      <div class="desc">"하 / 산" 두 글자를 세로로 쌓고 밑선 오렌지 한 줄. 가장 직설적이고 표지판 톤이 강함.</div>
+      <span class="tag">SAFE PICK</span>
+    </div>
+  </div>
+
+  <!-- =========== 2. HA + PEAK =========== -->
+  <div class="candidate">
+    <div class="icon-lg ico-2 lg">
+      <svg class="peak" viewBox="0 0 240 92" preserveAspectRatio="none">
+        <polygon points="0,92 80,20 130,60 175,30 240,92" fill="#fff"/>
+        <polygon points="80,20 105,42 130,60 80,60" fill="#ddd"/>
+      </svg>
+      <div class="ha">하</div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-sm ico-2 sm">
+        <svg class="peak" viewBox="0 0 240 92" preserveAspectRatio="none">
+          <polygon points="0,92 80,20 130,60 175,30 240,92" fill="#fff"/>
+          <polygon points="80,20 105,42 130,60 80,60" fill="#ddd"/>
+        </svg>
+        <div class="ha" style="font-size:56px;">하</div>
+      </div>
+      <div class="icon-xs ico-2 xs">
+        <svg class="peak" viewBox="0 0 240 92" preserveAspectRatio="none">
+          <polygon points="0,92 80,20 130,60 175,30 240,92" fill="#fff"/>
+        </svg>
+        <div class="ha" style="font-size:28px;">하</div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="name">02 · 봉우리 위의 하</div>
+      <div class="desc">검은 배경 위에 오렌지 "하" 한 글자, 아래에는 산 능선. 야간 화면 톤(블랙 베이스)과 가장 잘 맞음.</div>
+      <span class="tag">NIGHT MODE FIT</span>
+    </div>
+  </div>
+
+  <!-- =========== 3. DOWN TRIANGLE =========== -->
+  <div class="candidate">
+    <div class="icon-lg ico-3 lg">
+      <div class="tri"></div>
+      <div class="lbl">하산각</div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-sm ico-3 sm">
+        <div class="tri"></div>
+        <div class="lbl">하산각</div>
+      </div>
+      <div class="icon-xs ico-3 xs">
+        <div class="tri"></div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="name">03 · 다운 트라이앵글</div>
+      <div class="desc">▼ = 내려간다 = 하산. ▲◆● 도형 언어의 ▲을 뒤집어 의미를 부여. 폴더 안 작은 사이즈에서도 즉시 인식.</div>
+      <span class="tag">STRONGEST SILHOUETTE</span>
+    </div>
+  </div>
+
+  <!-- =========== 4. ANGLE GAUGE =========== -->
+  <div class="candidate">
+    <div class="icon-lg ico-4">
+      <svg viewBox="0 0 240 240">
+        <!-- baseline -->
+        <line x1="20" y1="200" x2="220" y2="200" stroke="#000" stroke-width="8"/>
+        <!-- slope (descending line) -->
+        <line x1="20" y1="60" x2="220" y2="200" stroke="#000" stroke-width="14" stroke-linecap="square"/>
+        <!-- angle arc -->
+        <path d="M 180 200 A 40 40 0 0 0 168 172" stroke="#FF6600" stroke-width="8" fill="none"/>
+        <!-- angle number -->
+        <text x="150" y="190" font-family="-apple-system, sans-serif" font-size="40" font-weight="900" fill="#FF6600">각</text>
+        <!-- summit dot -->
+        <circle cx="20" cy="60" r="14" fill="#FF6600"/>
+      </svg>
+    </div>
+    <div class="icon-row">
+      <div class="icon-sm ico-4">
+        <svg viewBox="0 0 240 240">
+          <line x1="20" y1="200" x2="220" y2="200" stroke="#000" stroke-width="14"/>
+          <line x1="20" y1="60" x2="220" y2="200" stroke="#000" stroke-width="22" stroke-linecap="square"/>
+          <path d="M 180 200 A 40 40 0 0 0 168 172" stroke="#FF6600" stroke-width="14" fill="none"/>
+          <circle cx="20" cy="60" r="22" fill="#FF6600"/>
+        </svg>
+      </div>
+      <div class="icon-xs ico-4">
+        <svg viewBox="0 0 240 240">
+          <line x1="20" y1="60" x2="220" y2="200" stroke="#000" stroke-width="32" stroke-linecap="square"/>
+          <circle cx="20" cy="60" r="32" fill="#FF6600"/>
+        </svg>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="name">04 · 하산 각도</div>
+      <div class="desc">정상점(오렌지 도트)에서 지면으로 내려오는 사선 + 각도 호. "하산각"의 "각(角)"을 시각화. 측량 도구 느낌.</div>
+      <span class="tag">CONCEPT-LED</span>
+    </div>
+  </div>
+
+  <!-- =========== 5. SIGNAL STACK =========== -->
+  <div class="candidate">
+    <div class="icon-lg ico-5 lg">
+      <span class="shape circle"></span>
+      <span class="shape diamond"></span>
+      <span class="shape triangle"></span>
+    </div>
+    <div class="icon-row">
+      <div class="icon-sm ico-5 sm">
+        <span class="shape circle"></span>
+        <span class="shape diamond"></span>
+        <span class="shape triangle"></span>
+      </div>
+      <div class="icon-xs ico-5 xs">
+        <span class="shape circle"></span>
+        <span class="shape diamond"></span>
+        <span class="shape triangle"></span>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="name">05 · 시그널 스택</div>
+      <div class="desc">● ◆ ▲ 도형 언어를 그대로 아이콘화. 글자 없이 앱의 시각 시스템 자체를 정체성으로. 가장 추상적.</div>
+      <span class="tag">SYSTEM-NATIVE</span>
+    </div>
+  </div>
+
+  <!-- =========== 6. SIGNPOST FRAME =========== -->
+  <div class="candidate">
+    <div class="icon-lg ico-6 lg">
+      <div class="corner tl"></div>
+      <div class="corner br"></div>
+      <div class="frame"></div>
+      <div class="txt">하산<br>각</div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-sm ico-6 sm">
+        <div class="corner tl"></div>
+        <div class="corner br"></div>
+        <div class="frame"></div>
+        <div class="txt">하산<br>각</div>
+      </div>
+      <div class="icon-xs ico-6 xs">
+        <div class="corner tl"></div>
+        <div class="corner br"></div>
+        <div class="frame"></div>
+        <div class="txt">하<br>산</div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="name">06 · 표지판 프레임</div>
+      <div class="desc">베이지 종이 + 검은 프레임 + 모서리 오렌지 마커. "산악 표지판" 메타포에 가장 충실. 세 글자 모두 노출.</div>
+      <span class="tag">MOST LITERAL</span>
+    </div>
+  </div>
+
+</div>
+
+<div style="max-width:1280px; margin: 64px auto 0; padding: 24px 28px; background:#2a2a2a; border-left:4px solid #FF6600;">
+  <h2 style="font-size:16px; font-weight:800; margin-bottom:12px;">고려사항</h2>
+  <ul style="list-style:none; font-size:13px; color:#ddd; line-height:1.7;">
+    <li>→ <b style="color:#fff;">작은 사이즈 테스트</b>가 핵심 — 폴더 안 44px에서 살아남는 후보는 03(▼), 05(도형), 02(하).</li>
+    <li>→ <b style="color:#fff;">글자 포함 후보(01·06)</b>는 한국어 사용자에게는 즉시 인식되지만, 작아질수록 가독성 손해를 봄.</li>
+    <li>→ <b style="color:#fff;">04(각도)</b>는 개념적으로 가장 영리하지만, 첫눈에 "하산"이 읽히지 않아 학습이 필요함.</li>
+    <li>→ 운영체제 마스크(iOS squircle / Android adaptive)에서 잘리는지 확인하려면 안전 영역 80% 안에 모든 요소가 들어가야 함 — 현재 모두 충족.</li>
+  </ul>
+</div>
+
+</body>
+</html>
